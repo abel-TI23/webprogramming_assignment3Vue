@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vue Like/Dislike Example</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #f7f7f7;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      background: #fff;
+      padding: 2rem 3rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .center-image {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+    .buttons {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .like-btn, .dislike-btn {
+      font-size: 1.5rem;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #e0e0e0;
+      color: #333;
+      transition: background 0.2s, color 0.2s;
+    }
+    .like-btn.selected {
+      background: #ff4d6d;
+      color: #fff;
+    }
+    .dislike-btn.selected {
+      background: #4d79ff;
+      color: #fff;
+    }
+    .counter {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      color: #888;
+    }
+    .message {
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="container">
+      <img class="center-image" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Sample Image">
+      <div class="buttons">
+        <button 
+          class="like-btn" 
+          :class="{selected: selected === 'like'}" 
+          @click="select('like')">
+          ❤️ Like
+        </button>
+        <button 
+          class="dislike-btn" 
+          :class="{selected: selected === 'dislike'}" 
+          @click="select('dislike')">
+          👎 Dislike
+        </button>
+      </div>
+      <div class="counter">
+        Likes: {{ likeCount }} | Dislikes: {{ dislikeCount }}
+      </div>
+      <div class="message">
+        <span v-if="selected === 'like'">You liked this.</span>
+        <span v-else-if="selected === 'dislike'">You disliked this.</span>
+        <span v-else>No reaction yet.</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const { createApp } = Vue;
+    createApp({
+      data() {
+        return {
+          selected: null,
+          likeCount: 0,
+          dislikeCount: 0
+        };
+      },
+      methods: {
+        select(option) {
+          if (option === 'like') {
+            if (this.selected !== 'like') {
+              this.likeCount += 1;
+              if (this.selected === 'dislike') this.dislikeCount -= 1;
+              this.selected = 'like';
+            }
+          } else if (option === 'dislike') {
+            if (this.selected !== 'dislike') {
+              this.dislikeCount += 1;
+              if (this.selected === 'like') this.likeCount -= 1;
+              this.selected = 'dislike';
+            }
+          }
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
